@@ -1,6 +1,6 @@
 # Hero Schedules Routes
-### GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd
-Index - Returns all **Hero Schedules** sorted by date. `start_date` and/or `end_date` can be used to limit results. Schedules include holidays and weekends if applicable. Includes hero assigned.
+### GET /hero_schedules
+Index - Returns all **Hero Schedules** sorted by date. Can be called with optional `start_date` and/or `end_date`  to limit results. Example: `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`. Schedules include holidays and weekends if applicable. Includes hero assigned.
 ```
 json
 ```
