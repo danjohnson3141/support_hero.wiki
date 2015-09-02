@@ -1,6 +1,11 @@
 # Hero Schedules Routes
 ### GET /hero_schedules
 Index - Returns all **Hero Schedules** sorted by date. Can be called with optional `start_date` and/or `end_date`  to limit results. Example: `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`. Schedules include holidays and weekends if applicable. Includes hero assigned.
+###### Curl Command
+```
+curl -X GET 'http://localhost:3000/hero_schedules'
+```
+###### JSON
 ```
 {
   "hero_schedules": [
@@ -38,6 +43,10 @@ Index - Returns all **Hero Schedules** sorted by date. Can be called with option
 ### GET /hero_schedules/:id
 Show - Returns single **Hero Schedule** matching :id param. Includes scheduled days. 
 With `GET /hero_schedules/today` this route will return today's Support Hero only.
+```
+curl -X GET 'http://localhost:3000/hero_schedules/1'
+```
+###### JSON
 ```
 {
   "hero_schedule": {
