@@ -49,7 +49,7 @@ curl -X GET 'http://localhost:3000/heroes/today'
     "first_name": "Matte",
     "last_name": "Smith",
     "title": "Time Lord",
-    "bio": "Also known as \"The Doctor\". He enjoys traveling in space and time.",
+    "bio": "Also known as \"The Doctor\". Enjoys traveling in space and time.",
     "hero_schedules": [
       {
         "id": 4,
