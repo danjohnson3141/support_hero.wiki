@@ -1,7 +1,7 @@
 # Heroes Routes
 
 ### GET /heroes
-Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled days.
+Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled days. Schedules include holidays if applicable.
 ```
 {
  "heroes": [
@@ -10,17 +10,17 @@ Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled d
      "first_name": "Luis",
      "last_name": "CK",
      "title": "Support Hero I",
-     "bio": "Support team comic releif.",
-     "created_at": "2015-09-01T19:26:29.551Z",
-     "updated_at": "2015-09-01T21:18:21.854Z",
+     "bio": "Support team comic relief.",
      "hero_schedules": [
       {
         "id": 27,
-        "scheduled_on": "2015-09-28"
+        "scheduled_on": "2015-09-22",
+        "weekend": true,
       },
       {
-         "id": 63,
-         "scheduled_on": "2015-09-28"
+        "id": 63,
+        "scheduled_on": "2015-09-28",
+        "weekend": false,
       }
   ]
  },
@@ -28,8 +28,8 @@ Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled d
  ]
 }
 ```
-### GET /heroes/:id
-Index - Returns single Hero matching id param passed. Includes scheduled days.
+### GET /heroes/:id or GET /heroes/today
+Show - Returns single Hero matching id param passed. Includes scheduled days. With `GET /heroes/today` this route will return today's Support Hero only.
 ```
 {
   "hero": {
@@ -37,49 +37,31 @@ Index - Returns single Hero matching id param passed. Includes scheduled days.
     "first_name": "Matte",
     "last_name": "Smith",
     "title": "Time Lord",
-    "bio": "Also known as \"The Doctor\". He enjoys travelling in space and time as well. ",
-    "created_at": "2015-09-01T19:26:29.528Z",
-    "updated_at": "2015-09-01T21:18:21.835Z",
+    "bio": "Also known as \"The Doctor\". He enjoys traveling in space and time.",
     "hero_schedules": [
       {
         "id": 4,
-        "scheduled_on": "2015-09-04"
-      },
-      {
-        "id": 6,
-        "scheduled_on": "2015-09-07"
+        "scheduled_on": "2015-09-07",
+        "weekend": false,,
+            "holiday": {
+                "name": "Labor Day",
+                "description": "Have a great day off! You've earned it"
+            },
       },
       {
         "id": 12,
-        "scheduled_on": "2015-09-13"
+        "scheduled_on": "2015-09-13",
+        "weekend": false,
       },
       {
         "id": 20,
-        "scheduled_on": "2015-09-21"
-      },
-      {
-        "id": 31,
-        "scheduled_on": "2015-10-02"
-      },
-      {
-        "id": 40,
-        "scheduled_on": "2015-09-04"
-      },
-      {
-        "id": 42,
-        "scheduled_on": "2015-09-07"
-      },
-      {
-        "id": 48,
-        "scheduled_on": "2015-09-13"
-      },
-      {
-        "id": 56,
-        "scheduled_on": "2015-09-21"
+        "scheduled_on": "2015-09-22",
+        "weekend": true,
       },
       {
         "id": 67,
-        "scheduled_on": "2015-10-02"
+        "scheduled_on": "2015-10-02",
+        "weekend": false,
       }
     ]
   }
