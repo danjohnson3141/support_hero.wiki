@@ -2,14 +2,58 @@
 ### GET /hero_schedules
 Index - Returns all **Hero Schedules** sorted by date. Can be called with optional `start_date` and/or `end_date`  to limit results. Example: `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`. Schedules include holidays and weekends if applicable. Includes hero assigned.
 ```
-json
+{
+  "hero_schedules": [
+    {
+      "id": 3,
+      "scheduled_on": "2015-09-04",
+      "holiday": null,
+      "weekend": false,
+      "hero": {
+        "id": 3,
+        "first_name": "Vicente",
+        "last_name": "Fox",
+        "title": "Suport Hero Manager",
+        "bio": "Vicente Fox Quesada is a Mexican businessman who was President of Mexico from 1 December 2000, to 30 November 2006 under the National Action Party."
+      }
+    },
+    {
+      "id": 4,
+      "scheduled_on": "2015-09-05",
+      "holiday": null,
+      "weekend": true,
+      "hero": {
+        "id": 4,
+        "first_name": "Matte",
+        "last_name": "Smith",
+        "title": "Time Lord",
+        "bio": "Also known as \"The Doctor\". He enjoys traveling in space and time as well. "
+      }
+    },
+    ...
+   ]
+}
 ```
 ***
 ### GET /hero_schedules/:id
 Show - Returns single **Hero Schedule** matching :id param. Includes scheduled days. 
 With `GET /hero_schedules/today` this route will return today's Support Hero only.
 ```
-json
+{
+  "hero_schedule": {
+    "id": 1,
+    "scheduled_on": "2015-09-02",
+    "holiday": null,
+    "weekend": false,
+    "hero": {
+      "id": 1,
+      "first_name": "Sherry",
+      "last_name": "Turkle",
+      "title": "Suport Hero III",
+      "bio": "Currently the Abby Rockefeller Mauzé Professor of the Social Studies of Science and Technology at the Massachusetts Institute of Technology."
+    }
+  }
+}
 ```
 ***
 ### POST /hero_schedules
