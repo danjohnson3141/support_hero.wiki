@@ -1,6 +1,11 @@
 # Heroes Routes
 ### GET /heroes
 Index - Returns all **Support Heroes** sorted by last_name, first_name. Includes scheduled days. Schedules include holidays and weekends if applicable.
+###### Curl Command
+```
+curl -X GET 'http://localhost:3000/heroes'
+```
+###### JSON
 ```
 {
  "heroes": [
@@ -31,6 +36,12 @@ Index - Returns all **Support Heroes** sorted by last_name, first_name. Includes
 ### GET /heroes/:id or GET /heroes/today
 Show - Returns single **Support Hero** matching :id param. Includes scheduled days. 
 With `GET /heroes/today` this route will return today's Support Hero only.
+###### Curl Command
+```
+curl -X GET 'http://localhost:3000/heroes/4'
+curl -X GET 'http://localhost:3000/heroes/today'
+```
+###### JSON
 ```
 {
   "hero": {
@@ -70,30 +81,42 @@ With `GET /heroes/today` this route will return today's Support Hero only.
 ```
 ***
 ### POST /heroes
+Create - Create a new **Support Hero** using passed in post data. The only required field is `first_name`. Will return a 201 as well as JSON showing the newly create Support Hero.
+###### Curl Command
 ```
-Post Data
-{ hero: 
-  { first_name: "New", 
-    last_name: "Guy", 
-    title: "Intern", 
-    bio: "A little green."
+curl -X POST -H "Content-Type: application/json" -d '{ "hero": 
+  { "first_name": "Johnny", 
+    "last_name": "New Guy", 
+    "title": "Intern", 
+    "bio": "The newest person on the team."
+  }
+}' 'http://localhost:3000/heroes'
+```
+###### JSON
+```
+{
+  "hero": {
+    "id": 15,
+    "first_name": "Johnny",
+    "last_name": "New Guy",
+    "title": "Intern",
+    "bio": "The newest person on the team."
   }
 }
 ```
-Create - Create a new **Support Hero** using passed in post data. The only required field is `first_name`. Will return a 201 as well as JSON showing the newly create Support Hero.
 ***
 ### PUT/PATCH /heroes/:id
-```
-Post Data
-{ hero: 
-  { first_name: "New", 
-    last_name: "Guy", 
-    title: "Intern Level 2", 
-    bio: "A valuable member of the team."
-  }
-}
-```
 Update - Update an existing **Support Hero's** information using the passed in post data. Will return a 204 on success. No JSON is returned.
+###### Curl Command
+```
+curl -X PUT -H "Content-Type: application/json" -d '{ "hero": 
+  { "first_name": "Johnny", 
+    "last_name": "New Guy", 
+    "title": "Intern Level 2", 
+    "bio": "No longer the newest person on the team."
+  }
+}' 'http://localhost:3000/heroes/15'
+```
 ***
 ### DELETE /heroes/:id
 Destroy - Delete the **Support Hero** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
