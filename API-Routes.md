@@ -1,7 +1,6 @@
 # Heroes Routes
-
 ### GET /heroes
-Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled days. Schedules include holidays if applicable.
+Index - Returns all **Support Heroes** sorted by last_name, first_name. Includes scheduled days. Schedules include holidays and weekends if applicable.
 ```
 {
  "heroes": [
@@ -22,14 +21,16 @@ Index - Returns all Heroes sorted by last_name, first_name. Includes scheduled d
         "scheduled_on": "2015-09-28",
         "weekend": false,
       }
-  ]
- },
- ...
+   ]
+  },
+  ...
  ]
 }
 ```
+***
 ### GET /heroes/:id or GET /heroes/today
-Show - Returns single Hero matching id param passed. Includes scheduled days. With `GET /heroes/today` this route will return today's Support Hero only.
+Show - Returns single **Support Hero** matching :id param. Includes scheduled days. 
+With `GET /heroes/today` this route will return today's Support Hero only.
 ```
 {
   "hero": {
@@ -67,3 +68,32 @@ Show - Returns single Hero matching id param passed. Includes scheduled days. Wi
   }
 }
 ```
+***
+### POST /heroes
+```
+Post Data
+{ hero: 
+  { first_name: "New", 
+    last_name: "Guy", 
+    title: "Intern", 
+    bio: "A little green."
+  }
+}
+```
+Create - Create a new **Support Hero** using passed in post data. The only required field is `first_name`. Will return a 201 as well as JSON showing the newly create Support Hero.
+***
+### PUT/PATCH /heroes/:id
+```
+Post Data
+{ hero: 
+  { first_name: "New", 
+    last_name: "Guy", 
+    title: "Intern Level 2", 
+    bio: "A valuable member of the team."
+  }
+}
+```
+Update - Update an existing **Support Hero's** information using the passed in post data. Will return a 204 on success. No JSON is returned.
+***
+### DELETE /heroes/:id
+Destroy - Delete the **Support Hero** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
