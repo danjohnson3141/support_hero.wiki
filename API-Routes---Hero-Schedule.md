@@ -43,6 +43,7 @@ curl -X GET 'http://localhost:3000/hero_schedules'
 ### GET /hero_schedules/:id
 Show - Returns single **Hero Schedule** matching :id param. Includes scheduled days. 
 With `GET /hero_schedules/today` this route will return today's Support Hero only.
+###### Curl Command
 ```
 curl -X GET 'http://localhost:3000/hero_schedules/1'
 ```
@@ -66,23 +67,49 @@ curl -X GET 'http://localhost:3000/hero_schedules/1'
 ```
 ***
 ### POST /hero_schedules
+Create - Create a new **Hero Schedule** using passed in post data. The only required field is `first_name`. Will return a 201 as well as JSON showing the newly create Support Hero.
+###### Curl Command
 ```
-Post Data
-{ hero: 
-  { first_name: "New", 
-    last_name: "Guy", 
-    title: "Intern", 
-    bio: "A little green."
+curl -X POST -H "Content-Type: application/json" -d '{
+  "hero_schedule": {
+    "scheduled_on": "2015-10-12",
+    "hero_id": 1
+  }
+}' 'http://localhost:3001/hero_schedules'
+```
+###### JSON
+```
+{
+  "hero_schedule": {
+    "id": 41,
+    "scheduled_on": "2015-10-12",
+    "holiday": {
+      "name": "Columbus Day",
+      "description": "Hmmm...."
+    },
+    "weekend": false,
+    "hero": {
+      "id": 1,
+      "first_name": "Sherry",
+      "last_name": "Turkle",
+      "title": "Support Hero III",
+      "bio": "Currently the Abby Rockefeller Mauzé Professor of the Social Studies of Science and Technology at the Massachusetts Institute of Technology."
+    }
   }
 }
 ```
-Create - Create a new **Hero Schedule** using passed in post data. The only required field is `first_name`. Will return a 201 as well as JSON showing the newly create Support Hero.
 ***
 ### PUT/PATCH /hero_schedules/:id
-```
-json
-```
 Update - Update an existing **Hero Schedule** information using the passed in post data. Will return a 204 on success. No JSON is returned.
+###### Curl Command
+```
+curl -X POST -H "Content-Type: application/json" -d '{
+  "hero_schedule": {
+    "scheduled_on": "2015-10-12",
+    "hero_id": 2
+  }
+}' 'http://localhost:3001/hero_schedules/41'
+```
 ***
 ### DELETE /hero_schedules/:id
-Destroy - Delete the **Hero Schedule** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
+Destroy - Delete the **Hero Schedule** matching the :id param. Returns 200/404.
