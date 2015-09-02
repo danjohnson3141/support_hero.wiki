@@ -120,3 +120,7 @@ curl -X PUT -H "Content-Type: application/json" -d '{ "hero":
 ***
 ### DELETE /heroes/:id
 Destroy - Delete the **Support Hero** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
+###### Curl Command
+```
+curl -X DELETE 'http://localhost:3000/heroes/15'
+```
