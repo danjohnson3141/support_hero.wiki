@@ -3,7 +3,7 @@
 Index - Returns all **Support Heroes** sorted by last_name, first_name. Includes scheduled days. Schedules include holidays and weekends if applicable.
 ###### Curl Command
 ```
-curl -X GET 'http://localhost:3000/heroes'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/heroes'
 ```
 ###### JSON
 ```
@@ -38,8 +38,8 @@ Show - Returns single **Support Hero** matching :id param. Includes scheduled da
 With `GET /heroes/today` this route will return today's Support Hero only.
 ###### Curl Command
 ```
-curl -X GET 'http://localhost:3000/heroes/4'
-curl -X GET 'http://localhost:3000/heroes/today'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/heroes/4'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/heroes/today'
 ```
 ###### JSON
 ```
@@ -90,7 +90,7 @@ curl -X POST -H "Content-Type: application/json" -d '{ "hero":
     "title": "Intern", 
     "bio": "The newest person on the team."
   }
-}' 'http://localhost:3000/heroes'
+}' 'https://polar-cliffs-1747.herokuapp.com/heroes'
 ```
 ###### JSON
 ```
@@ -115,12 +115,12 @@ curl -X PUT -H "Content-Type: application/json" -d '{ "hero":
     "title": "Intern Level 2", 
     "bio": "No longer the newest person on the team."
   }
-}' 'http://localhost:3000/heroes/15'
+}' 'https://polar-cliffs-1747.herokuapp.com/heroes/15'
 ```
 ***
 ### DELETE /heroes/:id
 Destroy - Delete the **Support Hero** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
 ###### Curl Command
 ```
-curl -X DELETE 'http://localhost:3000/heroes/15'
+curl -X DELETE 'https://polar-cliffs-1747.herokuapp.com/heroes/15'
 ```
