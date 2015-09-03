@@ -29,6 +29,7 @@ Show - Returns single **Holiday** matching :id param.
 ###### Curl Command
 ```
 curl -X GET 'http://localhost:3000/holidays/5'
+curl -X GET 'http://localhost:3000/holidays/year/2015'
 ```
 ###### JSON
 ```
@@ -78,7 +79,7 @@ curl -X PUT -H "Content-Type: application/json" -d '{
 ```
 ***
 ### DELETE /holidays/:id
-Destroy - Delete the **Support Hero** matching the :id param. Will also delete all associated `hero_schedule` records (use with caution). Returns 200.
+Destroy - Delete the **Holiday** matching the :id param.
 ###### Curl Command
 ```
 curl -X DELETE 'http://localhost:3000/holidays/15'
