@@ -3,7 +3,7 @@
 Index - Returns all **Hero Schedules** sorted by date. Can be called with optional `start_date` and/or `end_date`  to limit results. Example: `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`. Schedules include holidays and weekends if applicable. Includes hero assigned.
 ###### Curl Command
 ```
-curl -X GET 'http://localhost:3000/hero_schedules'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules'
 ```
 ###### JSON
 ```
@@ -75,7 +75,7 @@ curl -X POST -H "Content-Type: application/json" -d '{
     "scheduled_on": "2015-10-12",
     "hero_id": 1
   }
-}' 'http://localhost:3001/hero_schedules'
+}' 'https://polar-cliffs-1747.herokuapp.com/hero_schedules'
 ```
 ###### JSON
 ```
@@ -108,7 +108,7 @@ curl -X POST -H "Content-Type: application/json" -d '{
     "scheduled_on": "2015-10-12",
     "hero_id": 2
   }
-}' 'http://localhost:3001/hero_schedules/41'
+}' 'https://polar-cliffs-1747.herokuapp.com/hero_schedules/41'
 ```
 ***
 ### DELETE /hero_schedules/:id
