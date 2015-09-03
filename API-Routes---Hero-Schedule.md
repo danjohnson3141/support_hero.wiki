@@ -1,9 +1,17 @@
 # Hero Schedules Routes
 ### GET /hero_schedules
-Index - Returns all **Hero Schedules** sorted by date. Can be called with optional `start_date` and/or `end_date`  to limit results. Example: `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`. Schedules include holidays and weekends if applicable. Includes hero assigned.
+Index - Returns all **Hero Schedules** sorted by date. Schedules include holidays and weekends if applicable. Includes hero assigned.
+
+Options:
+* `GET /hero_schedules?start_date=yyyy-mm-dd&end_date=yyyy-mm-dd`
+* `GET /hero_schedules/current/:unit_of_time`. unit_of_time values: `week` | `month` | `year`
+
 ###### Curl Command
 ```
 curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules/current/month'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules/current/year'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules?start_date=2015-10-01&end_date=2015-10-14
 ```
 ###### JSON
 ```
