@@ -45,7 +45,7 @@ Show - Returns single **Hero Schedule** matching :id param. Includes scheduled d
 With `GET /hero_schedules/today` this route will return today's Support Hero only.
 ###### Curl Command
 ```
-curl -X GET 'http://localhost:3000/hero_schedules/1'
+curl -X GET 'https://polar-cliffs-1747.herokuapp.com/hero_schedules/1'
 ```
 ###### JSON
 ```
@@ -113,3 +113,7 @@ curl -X POST -H "Content-Type: application/json" -d '{
 ***
 ### DELETE /hero_schedules/:id
 Destroy - Delete the **Hero Schedule** matching the :id param. Returns 200/404.
+###### Curl Command
+```
+curl -X DELETE 'https://polar-cliffs-1747.herokuapp.com/hero_schedules/41'
+```
